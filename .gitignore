@@ -74,3 +74,14 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# 忽略本地外部美术源文件
+*.fbx
+*.obj
+*.psd
+*.tga
+*.exr
+*.blend
+RawAssets/
+SourceAssets/
+ContentSource/
