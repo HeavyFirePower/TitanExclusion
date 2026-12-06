@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "TitanExclusion Technical Art",
+  "Category": "Editor",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "TETechnicalArt",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
