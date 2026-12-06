@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Titan Exclusion Shader Library",
+  "Description": "Portable Substrate materials for Titan Exclusion.",
+  "Category": "Rendering",
+  "EnabledByDefault": true,
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "Modules": [
+    {
+      "Name": "TEShaderLibraryEditor",
+      "Type": "EditorNoCommandlet",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ]
+}
