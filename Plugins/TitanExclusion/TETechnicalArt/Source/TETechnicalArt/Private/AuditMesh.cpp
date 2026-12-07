@@ -31,16 +31,14 @@ void FTitanAssetChecks::Mesh(UStaticMesh& Mesh)
             if (!S.NumTriangles) continue;
             UMaterialInterface* MI=Mesh.GetMaterial(S.MaterialIndex);
             if (!MI || !MI->GetMaterial()) { Add(3,EAuditStatus::Warn,AuditText::EmptyMaterialSlot()); continue; }
-            FString Kind=MI->GetMaterial()->GetOutermost()->GetName();
-            if (!Kind.RemoveFromStart(TEXT("/TEShaderLibrary/PBR/Masters/M_Master_Substrate_")))
-            {
-                Add(3,EAuditStatus::Fail,FText::Format(AuditText::InvalidMeshMaterial(),FText::AsCultureInvariant(MI->GetPathName())));
-                continue;
-            }
             auto SectionMessage=[&](const FText& Message)
             {
                 return FText::Format(AuditText::MeshSection(),L,S.MaterialIndex,Message);
             };
+            const FString Kind = ApprovedMasterKind(MI->GetMaterial());
+            Check(3, !Kind.IsEmpty(), SectionMessage(AuditText::ValidParent()),
+                SectionMessage(FText::Format(AuditText::InvalidMeshMaterial(), FText::AsCultureInvariant(MI->GetPathName()))));
+            if (Kind.IsEmpty()) continue;
             const uint32 UVs=VB.StaticMeshVertexBuffer.GetNumTexCoords();
             FGuid Id;
             bool Dirt=false;

@@ -471,4 +471,81 @@ bool FTitanInterfaceTest::RunTest(const FString&)
     }).Num()>=2);
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTitanProductionParentsTest, "TitanExclusion.AssetAudit.ProductionRule03",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FTitanProductionParentsTest::RunTest(const FString&)
+{
+    // Load shipped instances so both the real asset paths and their saved parent chains are exercised.
+    struct FCase { const TCHAR* Preset; const TCHAR* Master; };
+    const FCase Cases[] = {
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Env_Base"), TEXT("M_Master_Substrate_Env")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Prop_Base"), TEXT("M_Master_Substrate_Prop")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Weapon_Base"), TEXT("M_Master_Substrate_Weapon")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Vehicle_Base"), TEXT("M_Master_Substrate_Vehicle")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Cloth_Cotton"), TEXT("M_Master_Substrate_Cloth")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Skin_Character"), TEXT("M_Master_Substrate_Skin")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Glass_Clear"), TEXT("M_Master_Substrate_Glass")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Decal_Standard"), TEXT("M_Master_Substrate_Decal")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Foliage_Standard"), TEXT("M_Master_Substrate_Foliage")},
+        {TEXT("/TEShaderLibrary/PBR/Presets/MI_Preset_PBR_Landscape_Standard"), TEXT("M_Master_Substrate_Landscape")},
+        {TEXT("/TEWaterSystem/Materials/MI_Water_TacticalLake_01"), TEXT("M_Master_SubstrateWater_01")},
+        {TEXT("/TEFirstPersonView/Materials/MI_Weapon1P_Standard_01"), TEXT("M_Master_SubstrateWeapon1P_01")},
+        {TEXT("/TEFirstPersonView/Materials/MI_Skin1P_Standard_01"), TEXT("M_Master_SubstrateSkin1P_01")},
+        {TEXT("/TEFirstPersonView/Materials/MI_Cloth1P_Standard_01"), TEXT("M_Master_SubstrateCloth1P_01")},
+        {TEXT("/TEDualRenderOptics/Materials/MI_OpticsLens_ACOG4x_01"), TEXT("M_Master_SubstrateOpticsLens_01")}
+    };
+    UStaticMesh* Mesh = NewObject<UStaticMesh>(GetTransientPackage());
+    if (!TestTrue(TEXT("Build transient material-slot fixture"), BuildTestTriangle(*Mesh, nullptr, true))) return false;
+
+    auto Verify = [this, Mesh](UMaterialInterface* Parent, EAuditStatus Expected)
+    {
+        const FString Label = Parent->GetPathName();
+        auto* Instance = NewObject<UMaterialInstanceConstant>(GetTransientPackage());
+        Instance->SetParentEditorOnly(Parent);
+        FAssetData Data(Instance);
+        TArray<FAuditRowPtr> Rows;
+        FTitanAssetChecks Checks{Data, Rows};
+        auto HasSingleVerdict = [&](int32 Rule)
+        {
+            int32 Count = 0;
+            for (const FAuditRowPtr& Row : Rows)
+            {
+                if (Row->Rule != Rule) continue;
+                if (Row->Status != Expected) return false;
+                ++Count;
+            }
+            return Count == 1;
+        };
+        Checks.Material(*Instance, false);
+        const bool ParentOK = TestTrue(Label + TEXT(" instance parent"), HasSingleVerdict(3));
+        if (Expected == EAuditStatus::Pass)
+            TestTrue(Label + TEXT(" native front node"), HasSingleVerdict(12));
+        Rows.Reset();
+        Mesh->GetStaticMaterials()[0].MaterialInterface = Instance;
+        Checks.Mesh(*Mesh);
+        const bool SlotOK = TestTrue(Label + TEXT(" mesh slot"), HasSingleVerdict(3));
+        if (ParentOK && SlotOK)
+            AddInfo(FString::Printf(TEXT("Rule03 [%s] parent + mesh: %s"), Expected == EAuditStatus::Pass ? TEXT("PASS") : TEXT("REJECT"), *Label));
+    };
+    for (const FCase& Item : Cases)
+    {
+        const FString Package(Item.Preset);
+        const FString ObjectPath = Package + TEXT(".") + FPackageName::GetShortName(Package);
+        auto* Preset = LoadObject<UMaterialInstanceConstant>(nullptr, *ObjectPath);
+        if (!TestNotNull(Package, Preset)) continue;
+        const UMaterial* Master = Preset->GetMaterial();
+        if (!TestNotNull(Package + TEXT(" master"), Master)) continue;
+        const FString Folder = Package.StartsWith(TEXT("/TEShaderLibrary/"))
+            ? TEXT("/TEShaderLibrary/PBR/Masters") : FPackageName::GetLongPackagePath(Package);
+        TestEqual(Package + TEXT(" canonical parent package"), Master->GetPackage()->GetName(), Folder / Item.Master);
+        Verify(Preset, EAuditStatus::Pass);
+    }
+    auto* Other = LoadObject<UMaterial>(nullptr, TEXT("/TEWaterSystem/Materials/M_Water_Reference_01.M_Water_Reference_01"));
+    if (TestNotNull(TEXT("Unlisted master in approved folder"), Other)) Verify(Other, EAuditStatus::Fail);
+    UPackage* Scratch = CreatePackage(*FString::Printf(TEXT("/Temp/Rule03_%s"), *FGuid::NewGuid().ToString()));
+    Scratch->SetFlags(RF_Transient);
+    auto* Homonym = NewObject<UMaterial>(Scratch, TEXT("M_Master_SubstrateWater_01"), RF_Transient);
+    Verify(Homonym, EAuditStatus::Fail);
+    return true;
+}
 #endif

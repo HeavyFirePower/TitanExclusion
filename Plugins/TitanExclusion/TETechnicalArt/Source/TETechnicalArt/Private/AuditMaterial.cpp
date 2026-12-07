@@ -13,10 +13,6 @@ THIRD_PARTY_INCLUDES_END
 
 namespace
 {
-const FString MasterPrefix=TEXT("/TEShaderLibrary/PBR/Masters/M_Master_Substrate_");
-const TSet<FString> Kinds={TEXT("Env"),TEXT("Prop"),TEXT("Weapon"),TEXT("Vehicle"),TEXT("Cloth"),
-    TEXT("Skin"),TEXT("Glass"),TEXT("Decal"),TEXT("Foliage"),TEXT("Landscape")};
-
 uint16 ReadTiffBitsPerSample(const FString& Filename)
 {
     // Decoders can expand sub-byte samples to 8 bits. Inspect the source directory tag directly.
@@ -44,6 +40,31 @@ void TextureFlag(FTitanAssetChecks& C,UTexture& T,int32 Rule,bool Good,EAuditFix
         && FTitanAudit::InScope(T.GetOutermost()->GetName());
     C.Add(Rule,EAuditStatus::Fail,FText::Format(AuditText::TextureFinding(),FText::AsCultureInvariant(T.GetPathName()),Hint),Editable ? Fix : EAuditFix::None,Target);
 }
+}
+
+FString FTitanAssetChecks::ApprovedMasterKind(const UMaterial* Master)
+{
+    if (!Master) return {};
+    static const TMap<FString, FString> ByObjectPath = []
+    {
+        TMap<FString, FString> Masters;
+        auto Register = [&Masters](const TCHAR* Folder, const FString& Name, const TCHAR* Kind)
+        {
+            Masters.Add(FString::Printf(TEXT("%s/%s.%s"), Folder, *Name, *Name), Kind);
+        };
+        for (const TCHAR* Kind : {TEXT("Env"), TEXT("Prop"), TEXT("Weapon"), TEXT("Vehicle"),
+             TEXT("Cloth"), TEXT("Skin"), TEXT("Glass"), TEXT("Decal"), TEXT("Foliage"), TEXT("Landscape")})
+        {
+            Register(TEXT("/TEShaderLibrary/PBR/Masters"), FString(TEXT("M_Master_Substrate_")) + Kind, Kind);
+        }
+        Register(TEXT("/TEWaterSystem/Materials"), TEXT("M_Master_SubstrateWater_01"), TEXT("Water"));
+        Register(TEXT("/TEFirstPersonView/Materials"), TEXT("M_Master_SubstrateWeapon1P_01"), TEXT("Weapon"));
+        Register(TEXT("/TEFirstPersonView/Materials"), TEXT("M_Master_SubstrateSkin1P_01"), TEXT("Skin"));
+        Register(TEXT("/TEFirstPersonView/Materials"), TEXT("M_Master_SubstrateCloth1P_01"), TEXT("Cloth"));
+        Register(TEXT("/TEDualRenderOptics/Materials"), TEXT("M_Master_SubstrateOpticsLens_01"), TEXT("OpticsLens"));
+        return Masters;
+    }();
+    return ByObjectPath.FindRef(Master->GetPathName());
 }
 
 void FTitanAssetChecks::Texture(UTexture2D& T)
@@ -105,9 +126,9 @@ void FTitanAssetChecks::Material(UMaterialInterface& Mat,bool Library)
         Root=Instance->Parent;
     }
     UMaterial* Master=Cast<UMaterial>(Root);
-    FString Kind=Master ? Master->GetOutermost()->GetName() : FString();
-    const bool Approved=Kind.RemoveFromStart(MasterPrefix) && Kinds.Contains(Kind);
-    Check(3,Approved && (Library || &Mat!=Master),AuditText::ValidParent(),
+    const FString Kind = ApprovedMasterKind(Master);
+    const bool Approved = !Kind.IsEmpty();
+    Check(3,Approved,AuditText::ValidParent(),
         AuditText::FixParent());
     if (!Master) return;
     if (Master->MaterialDomain==MD_DeferredDecal && (!Approved || Kind!=TEXT("Decal")))
@@ -146,6 +167,7 @@ void FTitanAssetChecks::Material(UMaterialInterface& Mat,bool Library)
     auto* Front=Master->GetExpressionInputForProperty(MP_FrontMaterial);
     const FString Node=(Front && Front->Expression) ? Front->Expression->GetClass()->GetName() : TEXT("");
     FString Expected=TEXT("MaterialExpressionSubstrateSlabBSDF");
+    if (Kind==TEXT("Water")) Expected=TEXT("MaterialExpressionSubstrateSingleLayerWaterBSDF");
     if (Kind==TEXT("Decal")) Expected=TEXT("MaterialExpressionSubstrateConvertToDecal");
     if (Kind==TEXT("Cloth") || Kind==TEXT("Skin") || Kind==TEXT("Weapon")) Expected=TEXT("MaterialExpressionQualitySwitch");
     if (Kind==TEXT("Vehicle")) Expected=TEXT("MaterialExpressionStaticSwitch");

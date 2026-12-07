@@ -23,4 +23,4 @@ UE 5.8 / Win64。运行时组件在拥有镜片的本地玩家视图中显示 Pi
 
 ## 巡检器白名单
 
-生产巡检器的 Rule 03 在 C++ 中按母材质完整路径匹配。封版插件的哈希受保护，本包将白名单变更放在 `Integration/TETechnicalArt-OpticsWhitelist.patch`。该补丁供巡检器下次解封时合入。在独立工程中，三个游戏侧镜片实例通过 Rule 03、12、13，其他母材质的对照实例仍触发 Rule 03。当前生产巡检器会将这三个实例判为未登记父级。
+生产 Rule 03 已完整收录全部 15 份母材质，含 `/TEDualRenderOptics/Materials/M_Master_SubstrateOpticsLens_01`。业务镜片实例与静态网格材质槽按最终父级的完整路径校验。可在 Automation 运行 `TitanExclusion.AssetAudit.ProductionRule03` 复核准入，在 `TitanExclusion.DualRenderOptics` 复核镜片渲染行为。

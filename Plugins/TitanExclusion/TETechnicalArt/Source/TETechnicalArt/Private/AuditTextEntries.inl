@@ -35,7 +35,7 @@ AUDIT_ENTRY(ValidNormal, "The normal map uses linear sampling and Normalmap comp
 AUDIT_ENTRY(FixNormal, "Use a DirectX normal map with Normalmap compression. Clear sRGB and Flip Green Channel.", "使用 DirectX 源法线，Normalmap 压缩，关闭 sRGB 与 Flip Green Channel。")
 AUDIT_ENTRY(EmissiveEncoding, "Check that the emissive texture encoding matches the Color or Masks sampler on the material instance.", "对照实际 MI 的 Color/Masks 槽核验发光源编码。")
 AUDIT_ENTRY(ValidParent, "The instance resolves to an approved master material.", "材质父链指向封版母材质。")
-AUDIT_ENTRY(FixParent, "Use a material instance derived from an approved master in PBR/Masters. Migrate custom masters to instances.", "业务 MI 必须最终继承 PBR/Masters 下的封版母材质；将自建材质迁移为实例。")
+AUDIT_ENTRY(FixParent, "Use a material instance derived from one of the 15 production masters listed in section 5 of the art production manual.", "业务 MI 须继承《3.1 美术生产手册》第 5 节登记的 15 份生产母材质之一。")
 AUDIT_ENTRY(DecalParent, "Use M_Master_Substrate_Decal as the master and keep its native Coverage output.", "贴花实例须继承 M_Master_Substrate_Decal 并保留原生 Coverage 输出。")
 AUDIT_ENTRY(SortPriority, "{0} has Sort Priority {1}. Use a value from 0 to 49.", "{0} 的 Sort Priority 为 {1}，须在 0–49 范围内。")
 AUDIT_ENTRY(BannedParameter, "Rename the disallowed parameter or single-surface group: {0} / {1}", "禁用的参数或 Unique 分组：{0} / {1}")
