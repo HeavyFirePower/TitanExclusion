@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1280 720" role="img">
+  <title id="title">伸缩外观的动画包络</title>
+  <desc id="desc">同一虚构外壳的收起与展开姿态。固定基座用青色，活动件用赭色。</desc>
+  <rect stroke-width="1" x="0" y="0" width="1280" height="720" fill="#F2F1EB" stroke="none" />
+  <rect stroke-width="1" x="0" y="0" width="16" height="720" fill="#076961" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="42" y="39" fill="#076961">TITAN EXCLUSION   /   TECHNICAL ART</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="700" text-anchor="end" x="1237" y="39" fill="#465E64">3.3   /   FIG 03</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="48" font-weight="700" text-anchor="start" x="40" y="101" fill="#152F36">伸缩外观的动画包络</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="43" y="141" fill="#465E64">同一虚构外壳的收起与展开姿态。固定基座用青色，活动件用赭色。</text>
+  <polyline stroke-width="1" stroke-linejoin="round" points="43.00,162.00 1237.00,162.00" fill="none" stroke="#BBCAC6" />
+  <rect stroke-width="1" x="43" y="184" width="1194" height="421" fill="#FCFCF8" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="62" y="222" fill="#152F36">两张关键姿态  /  虚构扫描器遮光罩</text>
+  <polygon stroke-width="2" stroke-linejoin="round" points="124.00,358.00 169.00,332.35 361.00,332.35 316.00,358.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="316.00,358.00 361.00,332.35 361.00,416.35 316.00,442.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="124" y="358" width="192" height="84" fill="#DCEBE4" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="264.00,372.00 291.00,356.61 393.00,356.61 366.00,372.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="366.00,372.00 393.00,356.61 393.00,403.61 366.00,419.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="264" y="372" width="102" height="47" fill="#F5DBBA" stroke="#152F36" />
+  <circle cx="194" cy="443" r="12" fill="#FCFCF8" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="184.00,443.00 204.00,443.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="194.00,433.00 194.00,453.00" fill="none" stroke="#AD4726" />
+  <circle cx="194" cy="443" r="3" fill="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="176.00,470.00 184.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="190.00,470.00 198.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="204.00,470.00 212.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="218.00,470.00 226.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="232.00,470.00 240.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="246.00,470.00 254.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="260.00,470.00 268.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="274.00,470.00 282.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="288.00,470.00 296.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="302.00,470.00 310.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="316.00,470.00 324.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="330.00,470.00 338.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="344.00,470.00 352.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="358.00,470.00 366.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="372.00,470.00 380.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="386.00,470.00 394.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="400.00,470.00 408.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="414.00,470.00 422.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="428.00,470.00 436.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="442.00,470.00 450.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="456.00,470.00 457.00,470.00" fill="none" stroke="#465E64" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="127" y="532" fill="#152F36">收起</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="127" y="569" fill="#076961">固定件</text>
+  <rect stroke-width="1" x="204" y="553" width="22" height="16" fill="#F5DBBA" stroke="#AD4726" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="237" y="569" fill="#AD4726">活动显示件</text>
+  <polygon stroke-width="2" stroke-linejoin="round" points="731.00,358.00 776.00,332.35 968.00,332.35 923.00,358.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="923.00,358.00 968.00,332.35 968.00,416.35 923.00,442.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="731" y="358" width="192" height="84" fill="#DCEBE4" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="948.00,372.00 975.00,356.61 1077.00,356.61 1050.00,372.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="1050.00,372.00 1077.00,356.61 1077.00,403.61 1050.00,419.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="948" y="372" width="102" height="47" fill="#F5DBBA" stroke="#152F36" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,372.00 877.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="882.00,372.00 888.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="893.00,372.00 899.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="904.00,372.00 910.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="915.00,372.00 921.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="926.00,372.00 932.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="937.00,372.00 943.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="948.00,372.00 954.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="959.00,372.00 965.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="970.00,372.00 973.00,372.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,372.00 973.00,378.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,383.00 973.00,389.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,394.00 973.00,400.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,405.00 973.00,411.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,416.00 973.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="973.00,419.00 967.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="962.00,419.00 956.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="951.00,419.00 945.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="940.00,419.00 934.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="929.00,419.00 923.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="918.00,419.00 912.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="907.00,419.00 901.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="896.00,419.00 890.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="885.00,419.00 879.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="874.00,419.00 871.00,419.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,419.00 871.00,413.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,408.00 871.00,402.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,397.00 871.00,391.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,386.00 871.00,380.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="1.5" stroke-linejoin="round" points="871.00,375.00 871.00,372.00" fill="none" stroke="#AD4726" />
+  <circle cx="801" cy="443" r="12" fill="#FCFCF8" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="791.00,443.00 811.00,443.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="801.00,433.00 801.00,453.00" fill="none" stroke="#AD4726" />
+  <circle cx="801" cy="443" r="3" fill="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="783.00,470.00 791.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="797.00,470.00 805.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="811.00,470.00 819.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="825.00,470.00 833.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="839.00,470.00 847.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="853.00,470.00 861.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="867.00,470.00 875.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="881.00,470.00 889.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="895.00,470.00 903.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="909.00,470.00 917.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="923.00,470.00 931.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="937.00,470.00 945.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="951.00,470.00 959.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="965.00,470.00 973.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="979.00,470.00 987.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="993.00,470.00 1001.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="1007.00,470.00 1015.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="1021.00,470.00 1029.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="1035.00,470.00 1043.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="1049.00,470.00 1057.00,470.00" fill="none" stroke="#465E64" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="1063.00,470.00 1064.00,470.00" fill="none" stroke="#465E64" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="734" y="532" fill="#152F36">展开</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="734" y="569" fill="#076961">固定件</text>
+  <rect stroke-width="1" x="811" y="553" width="22" height="16" fill="#F5DBBA" stroke="#AD4726" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="844" y="569" fill="#AD4726">活动显示件</text>
+  <polyline stroke-width="4" stroke-linejoin="round" points="514.00,386.00 622.00,386.00" fill="none" stroke="#AD4726" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="622.00,386.00 610.00,391.04 610.00,380.96" fill="#AD4726" stroke="#AD4726" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="564" y="358" fill="#AD4726">姿态切换</text>
+  <rect stroke-width="1" x="43" y="629" width="1194" height="57" fill="#152F36" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="63" y="665" fill="#C3EBDB">验收</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="128" y="665" fill="#FFFFFF">叠加首帧与末帧；逐帧检查中途的穿面、遮挡和轮廓跳变。</text>
+</svg>

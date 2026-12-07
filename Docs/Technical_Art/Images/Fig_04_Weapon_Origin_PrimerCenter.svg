@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1280 720" role="img">
+  <title id="title">资产原点与导入轴向</title>
+  <desc id="desc">在白模上保存显示锚点，检查 DCC、FBX 与 UE 的坐标往返。</desc>
+  <rect stroke-width="1" x="0" y="0" width="1280" height="720" fill="#F2F1EB" stroke="none" />
+  <rect stroke-width="1" x="0" y="0" width="16" height="720" fill="#076961" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="42" y="39" fill="#076961">TITAN EXCLUSION   /   TECHNICAL ART</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="700" text-anchor="end" x="1237" y="39" fill="#465E64">3.3   /   FIG 04</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="48" font-weight="700" text-anchor="start" x="40" y="101" fill="#152F36">资产原点与导入轴向</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="43" y="141" fill="#465E64">在白模上保存显示锚点，检查 DCC、FBX 与 UE 的坐标往返。</text>
+  <polyline stroke-width="1" stroke-linejoin="round" points="43.00,162.00 1237.00,162.00" fill="none" stroke="#BBCAC6" />
+  <rect stroke-width="1" x="43" y="184" width="772" height="421" fill="#FCFCF8" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="62" y="222" fill="#152F36">用展示托盘演示资产坐标</text>
+  <polygon stroke-width="2" stroke-linejoin="round" points="178.00,383.00 299.00,314.03 567.00,314.03 446.00,383.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="446.00,383.00 567.00,314.03 567.00,370.03 446.00,439.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="178" y="383" width="268" height="56" fill="#DCEBE4" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="220.00,335.00 271.00,305.93 407.00,305.93 356.00,335.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="356.00,335.00 407.00,305.93 407.00,340.93 356.00,370.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="220" y="335" width="136" height="35" fill="#F5DBBA" stroke="#152F36" />
+  <polyline stroke-width="4" stroke-linejoin="round" points="178.00,439.00 518.00,439.00" fill="none" stroke="#076961" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="518.00,439.00 506.00,444.04 506.00,433.96" fill="#076961" stroke="#076961" />
+  <polyline stroke-width="4" stroke-linejoin="round" points="178.00,439.00 91.00,489.00" fill="none" stroke="#AD4726" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="91.00,489.00 98.89,478.65 103.92,487.39" fill="#AD4726" stroke="#AD4726" />
+  <polyline stroke-width="4" stroke-linejoin="round" points="178.00,439.00 178.00,269.00" fill="none" stroke="#346587" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="178.00,269.00 183.04,281.00 172.96,281.00" fill="#346587" stroke="#346587" />
+  <circle cx="178" cy="439" r="12" fill="#FCFCF8" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="168.00,439.00 188.00,439.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="178.00,429.00 178.00,449.00" fill="none" stroke="#AD4726" />
+  <circle cx="178" cy="439" r="3" fill="#AD4726" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-weight="700" text-anchor="start" x="538" y="448" fill="#076961">+X  前</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" x="71" y="517" fill="#AD4726">−Y</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-weight="700" text-anchor="start" x="143" y="254" fill="#346587">+Z  上</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="197" y="479" fill="#152F36">O (0, 0, 0)</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="73" y="568" fill="#465E64">O 取自经批准的白模锚点；托盘原点用十字标记。</text>
+  <rect stroke-width="1" x="835" y="184" width="402" height="421" fill="#FCFCF8" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="854" y="222" fill="#152F36">往返检查</text>
+  <circle cx="866" cy="279" r="5" fill="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="887" y="286" fill="#152F36">DCC 根节点</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" text-anchor="start" x="887" y="317" fill="#465E64">记录枢轴、父级与单位。</text>
+  <circle cx="866" cy="380" r="5" fill="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="887" y="387" fill="#152F36">FBX 重导</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" text-anchor="start" x="887" y="418" fill="#465E64">检查标尺长度和轴向。</text>
+  <circle cx="866" cy="481" r="5" fill="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="887" y="488" fill="#152F36">UE 叠图</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" text-anchor="start" x="887" y="519" fill="#465E64">两姿态共用同一根变换。</text>
+  <rect stroke-width="1" x="43" y="629" width="1194" height="57" fill="#152F36" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="63" y="665" fill="#C3EBDB">验收</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="128" y="665" fill="#FFFFFF">记录导出前后的原点与包围盒；模型在测试锚点上应保持同一姿态。</text>
+</svg>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1280 720" role="img">
+  <title id="title">配件外观与挂点层级</title>
+  <desc id="desc">用虚构扫描模块检视父子关系、局部枢轴及换件后的朝向。</desc>
+  <rect stroke-width="1" x="0" y="0" width="1280" height="720" fill="#F2F1EB" stroke="none" />
+  <rect stroke-width="1" x="0" y="0" width="16" height="720" fill="#076961" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="42" y="39" fill="#076961">TITAN EXCLUSION   /   TECHNICAL ART</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="700" text-anchor="end" x="1237" y="39" fill="#465E64">3.3   /   FIG 02</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="48" font-weight="700" text-anchor="start" x="40" y="101" fill="#152F36">配件外观与挂点层级</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="43" y="141" fill="#465E64">用虚构扫描模块检视父子关系、局部枢轴及换件后的朝向。</text>
+  <polyline stroke-width="1" stroke-linejoin="round" points="43.00,162.00 1237.00,162.00" fill="none" stroke="#BBCAC6" />
+  <rect stroke-width="1" x="43" y="184" width="724" height="421" fill="#FCFCF8" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="62" y="222" fill="#152F36">显示件的挂点与局部方向</text>
+  <polygon stroke-width="2" stroke-linejoin="round" points="123.00,397.00 231.00,335.44 572.00,335.44 464.00,397.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="464.00,397.00 572.00,335.44 572.00,394.44 464.00,456.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="123" y="397" width="341" height="59" fill="#DCEBE4" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="257.00,283.00 295.00,261.34 385.00,261.34 347.00,283.00" fill="#B3DAD0" stroke="#152F36" />
+  <polygon stroke-width="2" stroke-linejoin="round" points="347.00,283.00 385.00,261.34 385.00,307.34 347.00,329.00" fill="#92B4AD" stroke="#152F36" />
+  <rect stroke-width="2" x="257" y="283" width="90" height="46" fill="#F5DBBA" stroke="#152F36" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,334.00 314.00,342.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,348.00 314.00,356.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,362.00 314.00,370.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,376.00 314.00,384.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,390.00 314.00,397.00" fill="none" stroke="#AD4726" />
+  <circle cx="314" cy="398" r="12" fill="#FCFCF8" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="304.00,398.00 324.00,398.00" fill="none" stroke="#AD4726" />
+  <polyline stroke-width="2" stroke-linejoin="round" points="314.00,388.00 314.00,408.00" fill="none" stroke="#AD4726" />
+  <circle cx="314" cy="398" r="3" fill="#AD4726" />
+  <polyline stroke-width="3" stroke-linejoin="round" points="484.00,415.00 570.00,415.00" fill="none" stroke="#076961" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="570.00,415.00 558.00,420.04 558.00,409.96" fill="#076961" stroke="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" text-anchor="start" x="582" y="422" fill="#076961">+X</text>
+  <polyline stroke-width="3" stroke-linejoin="round" points="484.00,415.00 484.00,339.00" fill="none" stroke="#346587" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="484.00,339.00 489.04,351.00 478.96,351.00" fill="#346587" stroke="#346587" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" text-anchor="start" x="475" y="328" fill="#346587">+Z</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="72" y="525" fill="#AD4726">橙色十字 = 父级挂点</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="72" y="564" fill="#465E64">切换外观后，组件沿用同一个局部坐标系。</text>
+  <rect stroke-width="1" x="787" y="184" width="450" height="421" fill="#FCFCF8" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="806" y="222" fill="#152F36">在 DCC 大纲中核对父子关系</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" x="829" y="294" fill="#152F36">DisplayRoot</text>
+  <polyline stroke-width="3" stroke-linejoin="round" points="844.00,311.00 844.00,365.00 880.00,365.00" fill="none" stroke="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="897" y="374" fill="#076961">Anchor</text>
+  <polyline stroke-width="3" stroke-linejoin="round" points="913.00,390.00 913.00,432.00 947.00,432.00" fill="none" stroke="#076961" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="962" y="440" fill="#152F36">VisualMesh</text>
+  <polyline stroke-width="1" stroke-linejoin="round" points="817.00,477.00 1208.00,477.00" fill="none" stroke="#BBCAC6" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="818" y="519" fill="#465E64">检查父级、枢轴与导出后的朝向。</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start" x="818" y="554" fill="#465E64">同一挂点逐件替换外观做对照。</text>
+  <rect stroke-width="1" x="43" y="629" width="1194" height="57" fill="#152F36" stroke="none" />
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="63" y="665" fill="#C3EBDB">验收</text>
+  <text font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="128" y="665" fill="#FFFFFF">播放父级平移和旋转；子件应跟随，且不会产生额外翻转。</text>
+</svg>
