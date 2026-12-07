@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Editor,
-    [string[]]$Paths = @('/Game','/TEShaderLibrary'),
+    [string[]]$Paths = @('/Game','/TEShaderLibrary','/TEWeatherSystem'),
     [switch]$IncludeLegacy
 )
 $ErrorActionPreference = 'Stop'

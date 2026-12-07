@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "TitanExclusion Procedural Animation",
+  "Category": "Animation",
+  "Description": "Procedural first-person viewmodel poses and interchangeable sight alignment.",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [{ "Name": "TEProceduralAnimation", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

@@ -1,0 +1,27 @@
+#include "/Engine/Public/Platform.ush"
+Texture2D<float2> Previous;
+RWTexture2D<float2> Next;
+int2 Shift;
+uint Count;
+float4 Impulses[32]; // new-grid pixel centre, radius in pixels, displacement in cm
+float2 ReadCell(int2 p)
+{
+    if (any(p < 0) || any(p >= 512)) return 0;
+    return Previous.Load(int3(p,0));
+}
+[numthreads(8,8,1)]
+void WaterRippleCS(uint3 id : SV_DispatchThreadID)
+{
+    int2 p=int2(id.xy), q=p+Shift;
+    float2 h=ReadCell(q);
+    float lap=ReadCell(q+int2(1,0)).x+ReadCell(q-int2(1,0)).x+
+              ReadCell(q+int2(0,1)).x+ReadCell(q-int2(0,1)).x-4*h.x;
+    float edge=min(min(p.x,p.y),min(511-p.x,511-p.y));
+    float velocity=(h.x-h.y)*lerp(.80,.991,saturate(edge/10.0));
+    float v=h.x+velocity+.42*lap;
+    for(uint i=0;i<Count;i++){
+        float2 d=(float2(p)+.5-Impulses[i].xy)/Impulses[i].z;
+        float w=saturate(1-dot(d,d)); v+=Impulses[i].w*w*w;
+    }
+    Next[p]=float2(clamp(v,-45.,45.),h.x);
+}

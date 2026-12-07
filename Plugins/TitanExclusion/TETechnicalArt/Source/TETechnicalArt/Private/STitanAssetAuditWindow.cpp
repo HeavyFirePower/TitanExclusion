@@ -83,7 +83,7 @@ void STitanAssetAuditWindow::Construct(const FArguments&)
     Buttons->AddSlot()[SNew(SButton)
         .Text_Lambda([this](){return IncludeLegacy ? AuditText::ScanAllLegacy() : AuditText::ScanAll();})
         .ToolTipText(AuditText::FullScanHint())
-        .OnClicked_Lambda([this](){Scan({TEXT("/Game"),TEXT("/TEShaderLibrary")},{}); return FReply::Handled();})];
+        .OnClicked_Lambda([this](){Scan({TEXT("/Game"),TEXT("/TEShaderLibrary"),TEXT("/TEWeatherSystem")},{}); return FReply::Handled();})];
     Button(AuditText::ScanFolders(),[this](){TArray<FString> P; Browser().GetSelectedPathViewFolders(P);
         for (FString& Path : P)
         {

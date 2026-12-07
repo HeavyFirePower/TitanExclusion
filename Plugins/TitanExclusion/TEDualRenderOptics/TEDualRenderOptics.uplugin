@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "TitanExclusion Dual Render Optics",
+  "Category": "Rendering",
+  "Description": "Local-player picture-in-picture lens rendering with a screen-space fallback.",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TEDualRenderOptics",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TEFirstPersonView",
+      "Enabled": true
+    },
+    {
+      "Name": "TEShaderLibrary",
+      "Enabled": true
+    }
+  ]
+}

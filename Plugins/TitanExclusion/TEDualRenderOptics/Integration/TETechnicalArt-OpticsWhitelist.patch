@@ -1,0 +1,15 @@
+--- a/Plugins/TitanExclusion/TETechnicalArt/Source/TETechnicalArt/Private/AuditMaterial.cpp
++++ b/Plugins/TitanExclusion/TETechnicalArt/Source/TETechnicalArt/Private/AuditMaterial.cpp
+@@ -106,8 +106,10 @@
+     }
+     UMaterial* Master=Cast<UMaterial>(Root);
+     FString Kind=Master ? Master->GetOutermost()->GetName() : FString();
+-    const bool Approved=Kind.RemoveFromStart(MasterPrefix) && Kinds.Contains(Kind);
+-    Check(3,Approved && (Library || &Mat!=Master),AuditText::ValidParent(),
++    const bool OpticsLens=Kind==TEXT("/TEDualRenderOptics/Materials/M_Master_SubstrateOpticsLens_01");
++    const bool Approved=OpticsLens || (Kind.RemoveFromStart(MasterPrefix) && Kinds.Contains(Kind));
++    if (OpticsLens) Kind=TEXT("OpticsLens");
++    Check(3,Approved && (Library || OpticsLens || &Mat!=Master),AuditText::ValidParent(),
+         AuditText::FixParent());
+     if (!Master) return;
+     if (Master->MaterialDomain==MD_DeferredDecal && (!Approved || Kind!=TEXT("Decal")))

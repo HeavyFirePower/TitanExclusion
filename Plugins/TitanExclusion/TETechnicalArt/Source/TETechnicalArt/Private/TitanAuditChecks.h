@@ -9,6 +9,7 @@ struct FTitanAssetChecks
     void Add(int32 Rule, EAuditStatus Status, FText Message,
         EAuditFix Fix = EAuditFix::None, FSoftObjectPath Target = {});
     void Check(int32 Rule, bool Good, const FText& Pass, const FText& Fail);
+    void Albedo(class UTexture2D& Texture);
     void Texture(class UTexture2D& Texture);
     void Material(class UMaterialInterface& Material, bool Library);
     void Graph(UObject& Object);

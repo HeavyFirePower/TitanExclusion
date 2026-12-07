@@ -7,7 +7,7 @@ public class TETechnicalArt : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PrivateDependencyModuleNames.AddRange(new[] {
             "Core", "CoreUObject", "Engine", "UnrealEd", "AssetRegistry", "ContentBrowser", "ContentBrowserData",
-            "Slate", "SlateCore", "ToolMenus", "InputCore", "Json", "RenderCore", "MeshDescription", "StaticMeshDescription", "MeshConversion",
+            "Slate", "SlateCore", "ToolMenus", "InputCore", "Json", "ImageCore", "RenderCore", "MeshDescription", "StaticMeshDescription", "MeshConversion",
             "LibTiff", "zlib", "LibJpegTurbo"
         });
     }

@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "TitanExclusion First Person View",
+  "Category": "Rendering",
+  "Description": "Independent viewmodel projection for first-person meshes.",
+  "EnabledByDefault": true,
+  "CanContainContent": true,
+  "Modules": [
+    {
+      "Name": "TEFirstPersonView",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TEShaderLibrary",
+      "Enabled": true
+    }
+  ]
+}

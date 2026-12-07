@@ -15,7 +15,7 @@ namespace
 {
 const FString MasterPrefix=TEXT("/TEShaderLibrary/PBR/Masters/M_Master_Substrate_");
 const TSet<FString> Kinds={TEXT("Env"),TEXT("Prop"),TEXT("Weapon"),TEXT("Vehicle"),TEXT("Cloth"),
-    TEXT("Skin"),TEXT("Glass"),TEXT("Decal"),TEXT("Foliage")};
+    TEXT("Skin"),TEXT("Glass"),TEXT("Decal"),TEXT("Foliage"),TEXT("Landscape")};
 
 uint16 ReadTiffBitsPerSample(const FString& Filename)
 {
@@ -76,6 +76,7 @@ void FTitanAssetChecks::Texture(UTexture2D& T)
     }
     if (N.EndsWith(TEXT("_BC")))
     {
+        if (!N.StartsWith(TEXT("T_Default_")) && !(Asset.PackagePath.ToString()+TEXT("/")).Contains(TEXT("/_Core/"))) Albedo(T);
         if (T.SRGB) Add(10,EAuditStatus::Pass,AuditText::BaseColorGamma());
         else TextureFlag(*this,T,10,false,EAuditFix::EnableSRGB,AuditText::EnableGamma());
     }
@@ -111,7 +112,7 @@ void FTitanAssetChecks::Material(UMaterialInterface& Mat,bool Library)
     if (!Master) return;
     if (Master->MaterialDomain==MD_DeferredDecal && (!Approved || Kind!=TEXT("Decal")))
         Add(21,EAuditStatus::Fail,AuditText::DecalParent());
-    const bool Unique=Kind!=TEXT("Env");
+    const bool Unique=Kind!=TEXT("Env") && Kind!=TEXT("Landscape");
     const TSet<FName> Banned={"Scale_U","Scale_V","Offset_U","Offset_V","Saturation","MetallicMult","RoughMax","RoughMin","Roughness_Min","Roughness_Max"};
     int32 Bad=0;
     for (int32 Type=0; Type<NumMaterialParameterTypes; ++Type)

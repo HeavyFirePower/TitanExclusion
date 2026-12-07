@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "TitanExclusion First Person Body",
+  "Category": "Animation",
+  "Description": "Owner-specific body layers, copied lower-body poses and full-body shadow casting.",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [{ "Name": "TEFirstPersonBody", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

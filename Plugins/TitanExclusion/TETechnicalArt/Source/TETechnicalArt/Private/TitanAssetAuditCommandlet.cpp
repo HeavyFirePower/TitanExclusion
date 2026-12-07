@@ -12,7 +12,7 @@ int32 UTitanAssetAuditCommandlet::Main(const FString& Params)
     FString Paths;
     FText Message;
     if (!FParse::Value(*Params,TEXT("AuditPaths="),Paths,false))
-        Paths = TEXT("/Game,/TEShaderLibrary");
+        Paths = TEXT("/Game,/TEShaderLibrary,/TEWeatherSystem");
     TArray<FString> Folders;
     Paths.ParseIntoArray(Folders,TEXT(","));
     FTitanAudit Audit;

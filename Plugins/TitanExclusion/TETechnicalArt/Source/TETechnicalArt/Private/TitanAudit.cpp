@@ -31,7 +31,7 @@ bool Match(const FString& Text,const TCHAR* Regex)
 int32 FTitanAudit::CategoryIndex(int32 Rule)
 {
     if (Rule <= 5) return 0;
-    if (Rule <= 11) return 1;
+    if (Rule <= 11 || Rule == 26) return 1;
     if (Rule <= 18) return 2;
     return 3;
 }
@@ -59,7 +59,7 @@ FText FTitanAudit::DisplayStatus(EAuditStatus Status)
 
 bool FTitanAudit::InScope(const FString& Path,bool IncludeLegacy)
 {
-    return (Under(Path,TEXT("/Game")) && (IncludeLegacy || !Under(Path,TEXT("/Game/Legacy")))) || Under(Path,TEXT("/TEShaderLibrary"));
+    return (Under(Path,TEXT("/Game")) && (IncludeLegacy || !Under(Path,TEXT("/Game/Legacy")))) || Under(Path,TEXT("/TEShaderLibrary")) || Under(Path,TEXT("/TEWeatherSystem"));
 }
 
 bool FTitanAudit::Begin(const TArray<FString>& Folders,const TArray<FAssetData>& Selected,FText& Error,bool IncludeLegacy)
@@ -189,6 +189,7 @@ void FTitanAudit::Step()
     const FString Name = A.AssetName.ToString(), Folder=A.PackagePath.ToString();
     const FString Class = A.AssetClassPath.GetAssetName().ToString();
     const bool Library=Under(Folder,TEXT("/TEShaderLibrary"));
+    const bool Weather=Under(Folder,TEXT("/TEWeatherSystem"));
     const bool PBR=Under(Folder,TEXT("/TEShaderLibrary/PBR"));
     const bool IsTexture=A.IsInstanceOf(UTexture2D::StaticClass());
     const bool IsMI=A.IsInstanceOf(UMaterialInstance::StaticClass());
@@ -200,11 +201,13 @@ void FTitanAudit::Step()
         Name.ParseIntoArray(NameParts,TEXT("_"),false);
         const bool MeshRoot=!Segments.Contains(TEXT("/Materials/")) && !Segments.Contains(TEXT("/Textures/"))
             && (NameParts.Num()!=4 || Folder.EndsWith(TEXT("/")+NameParts[1]));
-        const bool Layout=!Segments.Contains(TEXT("/Meshes/")) && (!(IsStatic || IsSkel) || MeshRoot)
+        const bool Layout=!Segments.Contains(TEXT("/Meshes/")) && (!(IsStatic || IsSkel) || MeshRoot || (Weather && Folder==TEXT("/TEWeatherSystem/Geometry")))
             && (!IsMI || Folder.EndsWith(TEXT("/Materials"))) && (!IsTexture || Folder.EndsWith(TEXT("/Textures")));
         C.Check(1,Layout,AuditText::ValidFolder(),AuditText::FixFolder());
         FString Prefix = IsStatic ? TEXT("SM") : IsSkel ? TEXT("SK") : IsMI ? TEXT("MI") : IsTexture ? TEXT("T") :
             Class==TEXT("Material") ? TEXT("M") : Class==TEXT("MaterialFunction") ? TEXT("MF") :
+            Weather && Class==TEXT("TEWeatherPresetDataAsset") ? TEXT("DA") :
+            Weather && Class==TEXT("World") ? TEXT("L") : Weather && Class==TEXT("NiagaraSystem") ? TEXT("NS") :
             Class==TEXT("SubsurfaceProfile") ? TEXT("SSP") : Class==TEXT("MaterialParameterCollection") ? TEXT("MPC") : TEXT("");
         if (!Prefix.IsEmpty())
         {
@@ -230,7 +233,7 @@ void FTitanAudit::Step()
             }
         }
     }
-    if (Library || Class==TEXT("ObjectRedirector"))
+    if (Library || Weather || Class==TEXT("ObjectRedirector"))
     {
         TArray<FName> Edges;
         Registry().GetDependencies(A.PackageName,Edges,UE::AssetRegistry::EDependencyCategory::Package | UE::AssetRegistry::EDependencyCategory::Manage);
@@ -238,10 +241,14 @@ void FTitanAudit::Step()
         for (FName Dep : Edges)
         {
             const FString P=Dep.ToString();
+            if (Weather && !Under(P,TEXT("/TEWeatherSystem")) && !Under(P,TEXT("/Engine")) && !Under(P,TEXT("/Niagara"))
+                && !Under(P,TEXT("/Script")) && P!=TEXT("/TEShaderLibrary/_Core/MPC_Weather")
+                && !((Class==TEXT("World") || IsMI) && Under(P,TEXT("/TEShaderLibrary/PBR/Presets"))))
+                Foreign.Add(P);
             if (Library && !Under(P,TEXT("/TEShaderLibrary")) && !Under(P,TEXT("/Script"))) Foreign.Add(P);
         }
         if (Class==TEXT("ObjectRedirector")) C.Add(4,EAuditStatus::Fail,AuditText::Redirector());
-        else if (Library && A.IsInstanceOf(UBlueprint::StaticClass())) C.Add(4,EAuditStatus::Fail,AuditText::LibraryBlueprint());
+        else if ((Library || Weather) && A.IsInstanceOf(UBlueprint::StaticClass())) C.Add(4,EAuditStatus::Fail,AuditText::LibraryBlueprint());
         else if (!Foreign.IsEmpty()) C.Add(4,EAuditStatus::Fail,FText::Format(AuditText::ExternalDependencies(),FText::AsCultureInvariant(FString::Join(Foreign,TEXT(", ")))));
         else C.Add(4,EAuditStatus::Pass,AuditText::ValidDependencies());
     }
@@ -253,7 +260,17 @@ void FTitanAudit::Step()
     {
         if (auto* T=Cast<UTexture2D>(A.GetAsset())) C.Texture(*T); else Missing();
     }
-    if ((!Library || PBR) && (IsMI || Class==TEXT("Material")))
+    if (Weather && Class==TEXT("Material"))
+    {
+        if (auto* M=Cast<UMaterial>(A.GetAsset()))
+        {
+            const bool Lens=Name==TEXT("M_PostProcess_WeatherLens_01") && M->MaterialDomain==MD_PostProcess;
+            const bool Sprite=(Name==TEXT("M_Weather_Rain_01") || Name==TEXT("M_Weather_Dust_01")) && M->MaterialDomain==MD_Surface && M->GetUsageByFlag(MATUSAGE_NiagaraSprites);
+            C.Check(12,Lens || Sprite,AuditText::WeatherDomain(),AuditText::FixWeatherDomain());
+        }
+        else Missing();
+    }
+    else if ((!Library || PBR) && (IsMI || Class==TEXT("Material")))
     {
         if (auto* M=Cast<UMaterialInterface>(A.GetAsset())) C.Material(*M,Library); else Missing();
     }
@@ -277,3 +294,4 @@ void FTitanAudit::Step()
     ++(Library ? LibraryCounts : Legacy ? LegacyCounts : Business)[Bucket];
     ++Scanned;
 }
+
